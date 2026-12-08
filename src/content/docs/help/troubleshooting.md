@@ -10,15 +10,24 @@ the index isn't what you think it is, the agent lacks a tool, or a note is being
 filtered for privacy. The sections below are organised by what you're seeing
 rather than by cause, so start from the symptom.
 
-## Before you start: turn on logging
+## Before you start: the Troubleshooting tab
 
-Almost every diagnosis below reads better with verbose output. Turn on
-**Developer Console logging** in the plugin's Troubleshooting settings,
-reproduce the problem, and open the developer console (`Ctrl`/`Cmd` + `Shift` +
-`I`) to read the `[S2B]` lines.
+The plugin's **Troubleshooting** settings tab has what you need to look into a
+problem, or to report one:
 
-Two other things live on that same settings tab, worth knowing before you need
-them:
+- **Copy diagnostics** shows a report of your setup: plugin and Obsidian
+  versions, platform, other enabled plugins, your providers and models, the
+  index, and the plugin's recent warnings and errors. Nothing is copied until
+  you click Copy in that preview. It never includes API keys, endpoint
+  addresses, or note content, but an error message can mention a note's path,
+  so read it before you post it anywhere public.
+- **Verbose logging** writes detailed debug output to the developer console
+  (`Ctrl`/`Cmd` + `Shift` + `I` on desktop) as `[S2B]` lines. You rarely need
+  it: warnings and errors are logged and land in Copy diagnostics either way.
+  Turn it on when a section below or a maintainer asks for it, and off again
+  afterwards.
+
+Two more things live on that tab, worth knowing before you need them:
 
 - **Clean up plugin data** deletes plugin settings and generated index data.
   Your secrets, skill files, and chat files inside the vault are **kept**. This
@@ -203,6 +212,7 @@ phone. Consider indexing on desktop against a synced vault.
 
 Search the
 [existing issues](https://github.com/s2b-dev/smart-second-brain/issues) before
-opening a new one. If you do open one, include what you tried, any error
-messages, the steps to reproduce, and the `[S2B]` console output from the
-logging you turned on at the top of this page.
+opening a new one. The bug report form asks for two things: what happened (what
+you did, what you expected, what you saw instead, and a screenshot if you can),
+and the output of **Copy diagnostics**. If the plugin doesn't load at all, paste
+Obsidian's own *Show debug info* from the command palette instead.
